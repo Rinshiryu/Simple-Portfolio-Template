@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="#hero" style="text-decoration: none; color: #ccc;">MyPortfolio</a></div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#cta">Contact</a>
+    </nav>
+  </header>
+
+  <section id="hero" data-aos="fade-up">
+    <div class="text">
+        <h1 class="hero-title">
+        Hello, <span id="typing"></span>
+        </h1>      <p>A passionate web developer focusing on creating clean, modern, and responsive website experiences.</p>
+      <button class="btn">Download CV</button>
+    </div>
+    <img src="image/profile_placeholder.png" alt="Profile" />
+  </section>
+
+<section id="skills" class="skills-section">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item" data-aos="fade-up" data-aos-delay="200">
+                <h3>Frontend Development</h3>
+                <!-- skill image -->
+                 <img src="image/html-logo.png" alt="" srcset="">
+                <p>HTML, CSS, JavaScript, React</p>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" data-aos-delay="300">
+                <h3>UI/UX Design</h3>
+                <img src="image/figma.png" alt="" srcset="">
+                <p>Figma, Responsive Design</p>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" data-aos-delay="400">
+                <h3>Backend Development</h3>
+                <img src="image/node.png" alt="" srcset="">
+                <p>Node.js, Express, REST API</p>
+            </div>
+
+            <div class="skill-item" data-aos="fade-up" data-aos-delay="500">
+                <h3>Tools & Workflow</h3>
+                <img src="image/github.png" alt="" srcset="">
+                <p>Git, GitHub, VSCode</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section id="projects">
+    <h2 data-aos="fade-up">My Projects</h2>
+    <div class="grid">
+      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+        <h3>Project Title 1</h3>
+        <!-- img project -->
+         <img src="image/01_preview.png" alt="">
+        <p>Short description about the project...</p>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <h3>Project Title 2</h3>
+        <!-- image project -->
+        <img src="image/01_preview.png" alt="">
+        <p>Short description about the project...</p>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+        <h3>Project Title 3</h3>
+        <!-- image project -->
+        <img src="image/01_preview.png" alt="">
+        <p>Short description about the project...</p>
+      </div>
+    </div>
+  </section>
+
+<section id="cta" class="cta-section">
+  <div class="cta-glow"></div>
+
+  <h2 class="cta-title" data-aos="fade-up" data-aos-delay="100">Let’s Create Something Amazing</h2>
+
+  <p class="cta-text" data-aos="fade-up" data-aos-delay="200">
+    I'm open for freelance projects, collaborations, and long-term partnerships.
+    Let's turn your idea into a real product.
+  </p>
+
+  <a href="mailto:youremail@example.com" class="btn cta-btn" data-aos="fade-down" data-aos-delay="300">Contact Me</a> 
+</section>
+
+  <footer>
+    © 2025 Your Name. All Rights Reserved.
+  </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 900,   // animation duration
+        once: false,      // only animate once
+        offset: 60      // offset (in px) from the original trigger point
+    });
+
+    const text = "I'm Your Name"; //change with your name
+    let index = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+    const typing = document.getElementById("typing");
+    const speed = isDeleting ? 50 : 80; // speed typing dan erase
+
+    if (!isDeleting && index <= text.length) {
+        typing.textContent = text.substring(0, index);
+        index++;
+    } 
+    else if (isDeleting && index >= 0) {
+        typing.textContent = text.substring(0, index);
+        index--;
+    }
+
+    // after typing complete → start erase
+    if (index === text.length) {
+        setTimeout(() => (isDeleting = true), 800);
+    }
+
+    // after erase complete → start typing
+    if (index < 0) {
+        isDeleting = false;
+        index = 0;
+    }
+
+    setTimeout(typeLoop, speed);
+    }
+
+    window.addEventListener("load", typeLoop);
+</script>
+</body>
+</html>
